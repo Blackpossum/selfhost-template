@@ -1,7 +1,7 @@
 # Multi-stage build: full Node for building, distroless (no shell, no package manager) for running.
 # Final image runs as non-root on port 8080; the laptop also runs it read-only with all capabilities dropped.
 
-FROM node:22-bookworm-slim AS base
+FROM node:25-bookworm-slim AS base
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 # pnpm version comes from "packageManager" in package.json (corepack verifies its signature)
 RUN corepack enable
