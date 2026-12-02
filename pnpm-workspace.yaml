@@ -1,0 +1,5 @@
+# pnpm 11 settings (apply locally, in CI and in the Docker build)
+# Supply-chain guard: ignore package versions published less than 14 days ago.
+minimumReleaseAge: 20160
+# No dependency install scripts run unless listed here.
+onlyBuiltDependencies: []
