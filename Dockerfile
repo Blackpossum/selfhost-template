@@ -18,7 +18,9 @@ RUN pnpm install --frozen-lockfile --prod
 
 FROM gcr.io/distroless/nodejs22-debian13:nonroot
 WORKDIR /app
-ENV NODE_ENV=production PORT=8080
+# Set by selfhost-ci (sha-<commit>); shown on the page and in logs
+ARG APP_VERSION=dev
+ENV NODE_ENV=production PORT=8080 APP_VERSION=$APP_VERSION
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY migrations ./migrations
